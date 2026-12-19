@@ -4,19 +4,19 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <title>山野手记 · 登录</title>
-  <link rel="stylesheet" href="/login.css">
+  <link rel="stylesheet" href="./login.css">
   <link rel="icon" href="data:,">
-  <script src="/login.js" defer></script>
+  <script src="./login.js" defer></script>
 </head>
 <body>
   <main>
     <aside>
-      <img class="art" src="/valley.svg" alt="">
+      <img class="art" src="./valley.svg" alt="">
       <div class="brand"><svg aria-hidden="true" width="43" height="40" viewBox="0 0 44 40" fill="currentColor"><circle cx="31" cy="8" r="5"/><path d="M0 34 16 5 25 21 30 14 43 34H25L16 18 8 34ZM13 34l4-8 5 8Z"/></svg>山野手记</div>
       <div class="location"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.5"/></svg>松溪营地<span> · &nbsp;海拔 1,860 m</span></div>
     </aside>
     <section>
-      <form class="panel" method="post" action="/api/login" novalidate>
+      <form class="panel" data-mode="local" method="post" action="/api/login" novalidate>
         <h1>欢迎回来</h1>
         <p>登录山野手记，继续记录你的旅程。</p>
 

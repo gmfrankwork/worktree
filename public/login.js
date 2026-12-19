@@ -65,6 +65,11 @@ function setBusy(busy) {
 }
 
 async function login() {
+  if (form.dataset.mode === 'demo') {
+    return email.value === demo.email && password.value === demo.password;
+  }
+  if (form.dataset.mode !== 'local') throw new Error('Unknown login mode');
+
   const response = await fetch(form.action, {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
@@ -111,3 +116,6 @@ document.querySelector('#back').addEventListener('click', () => {
   form.hidden = false;
   email.focus();
 });
+
+// The static page starts locked until the submit handler is installed.
+if (form.dataset.mode === 'demo') setBusy(false);
