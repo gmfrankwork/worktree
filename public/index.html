@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>山野手记 · 登录</title>
+  <link rel="stylesheet" href="/login.css">
+  <link rel="icon" href="data:,">
+  <script src="/login.js" defer></script>
+</head>
+<body>
+  <main>
+    <aside>
+      <img class="art" src="/valley.svg" alt="">
+      <div class="brand"><svg aria-hidden="true" width="43" height="40" viewBox="0 0 44 40" fill="currentColor"><circle cx="31" cy="8" r="5"/><path d="M0 34 16 5 25 21 30 14 43 34H25L16 18 8 34ZM13 34l4-8 5 8Z"/></svg>山野手记</div>
+      <div class="location"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.5"/></svg>松溪营地<span> · &nbsp;海拔 1,860 m</span></div>
+    </aside>
+    <section>
+      <form class="panel" method="post" action="/api/login" novalidate>
+        <h1>欢迎回来</h1>
+        <p>登录山野手记，继续记录你的旅程。</p>
+
+        <label for="email">邮箱</label>
+        <div class="field">
+          <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="2" y="4" width="20" height="16" rx="3"/><path d="m3 6 9 7 9-7"/></svg>
+          <input id="email" name="email" type="email" autocomplete="email" pattern=".+@.+\..+" required
+                 placeholder="请输入邮箱地址" aria-describedby="email-error">
+        </div>
+        <div id="email-error" class="error" role="alert"></div>
+
+        <label for="password">密码</label>
+        <div class="field">
+          <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="4" y="10" width="16" height="12" rx="3"/><path d="M7 10V7a5 5 0 1 1 10 0v3M12 14v4"/></svg>
+          <input id="password" name="password" type="password" autocomplete="current-password"
+                 required placeholder="请输入密码" aria-describedby="password-error">
+          <button id="eye" type="button" aria-label="显示密码" aria-controls="password">
+            <svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M2 12Q12-4 22 12 12 28 2 12Z"/><circle cx="12" cy="12" r="3"/><path class="slash" d="M3 3l18 18"/></svg>
+          </button>
+        </div>
+        <div id="password-error" class="error" role="alert"></div>
+        <div id="login-error" class="error" role="alert"></div>
+
+        <button class="cta" type="submit">
+          <span>登录</span>
+          <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="M4 12h16m-6-6 6 6-6 6"/></svg>
+        </button>
+        <div class="demo">
+          <div class="row">
+            <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="1.8"><path d="M8 3h8M10 3v6L4 19q-1 2 2 2h12q3 0 2-2L14 9V3M7 14h10"/></svg>
+            演示账号
+            <button id="fill" type="button">一键填入</button>
+          </div>
+          <code id="credentials"></code>
+        </div>
+        <div id="status" role="status" class="sr-only"></div>
+      </form>
+
+      <div id="success" class="panel" hidden>
+        <svg aria-hidden="true" width="56" height="56" viewBox="0 0 56 56">
+          <circle cx="28" cy="28" r="28" fill="#eff4ed"/>
+          <path d="M15 28l9 9 17-18" stroke="#195946" fill="none" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+        </svg>
+        <h1 tabindex="-1" aria-describedby="account notice">登录成功</h1>
+        <div id="account"></div>
+        <p id="notice">本次仅为演示，不会保存登录状态。</p>
+        <button id="back" class="cta" type="button">返回登录</button>
+      </div>
+    </section>
+  </main>
+</body>
+</html>
