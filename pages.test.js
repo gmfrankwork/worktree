@@ -25,4 +25,5 @@ test('Pages 重建只包含页面资源，子路径可用且无原生提交或�
   assert.doesNotMatch(html, /\/api\/login|current-password|<input[^>]*\sname=/);
   assert.equal(html.match(/<input[^>]* disabled/g)?.length, 2);
   assert.match(html, /type="submit" disabled/);
+  assert.doesNotMatch(html, /productList\.html|orderList\.html|addressDetail\.html|payway\.html/);
 });
