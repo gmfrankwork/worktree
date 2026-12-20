@@ -73,10 +73,6 @@ input::placeholder { font-size: 15px; color: #757f79; opacity: 1; }
 }
 .cta:disabled svg { display: none; }
 .cta:enabled:hover { background: #124735; }
-#success .cta { margin: 22px 0 0; }
-#success .cta + .cta { margin-top: 12px; }
-.cta.secondary { color: #195946; background: #fff; border: 1px solid #195946; }
-.cta.secondary:hover { background: #eff4ed; }
 .demo { border-radius: 12px; background: #eff4ed; padding: 16px 19px; font-size: 14px; }
 .row { display: flex; gap: 8px; align-items: center; font-weight: 600; color: #294537; }
 /* Keep the 44px hit target centered on the design's 21px text row. */
