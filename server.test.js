@@ -66,7 +66,7 @@ test('只公开页面和所需静态资源', async () => {
 
 test('登录入口及各页面导航链接均可访问', async () => {
   const login = await (await fetch(base + '/')).text();
-  assert.match(login, /href="\.\/product\/productList\.html">进入产品列表<\/a>/);
+  assert.match(login, /山野手记首页/);
 
   const pages = [
     '/product/productList.html',
@@ -75,6 +75,7 @@ test('登录入口及各页面导航链接均可访问', async () => {
     '/pay/payway.html',
   ];
   for (const page of pages) {
+    assert.ok(login.includes(`href=".${page}"`), `首页缺少入口：${page}`);
     const html = await (await fetch(base + page)).text();
     for (const label of ['产品列表', '我的订单', '地址详情', '支付方式']) {
       assert.match(html, new RegExp(`>${label}</a>`), `${page} 缺少入口：${label}`);
