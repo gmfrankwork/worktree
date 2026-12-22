@@ -52,12 +52,38 @@ test('拒绝错误方法、非 JSON、非法结构和超大请求，随后仍可
 });
 
 test('只公开页面和所需静态资源', async () => {
-  for (const path of ['/', '/login.css', '/login.js', '/valley.svg']) {
+  for (const path of ['/', '/login.css', '/login.js', '/valley.svg',
+    '/product/productList.html', '/myorder/orderList.html',
+    '/addrss/addressDetail.html', '/pay/payway.html']) {
     const response = await fetch(base + path);
     assert.equal(response.status, 200);
     assert.ok((await response.text()).length);
   }
   for (const path of ['/.git', '/README.md', '/server.js', '/package.json', '/%2e%2e%2fserver.js']) {
     assert.equal((await fetch(base + path)).status, 404);
+  }
+});
+
+test('登录入口及各页面导航链接均可访问', async () => {
+  const login = await (await fetch(base + '/')).text();
+  assert.match(login, /山野手记首页/);
+
+  const pages = [
+    '/product/productList.html',
+    '/myorder/orderList.html',
+    '/addrss/addressDetail.html',
+    '/pay/payway.html',
+  ];
+  for (const page of pages) {
+    assert.ok(login.includes(`href=".${page}"`), `首页缺少入口：${page}`);
+    const html = await (await fetch(base + page)).text();
+    for (const label of ['产品列表', '我的订单', '地址详情', '支付方式']) {
+      assert.match(html, new RegExp(`>${label}</a>`), `${page} 缺少入口：${label}`);
+    }
+    const hrefs = [...html.matchAll(/<a\s[^>]*href="([^"]+)"[^>]*>/g)].map(match => match[1]);
+    for (const href of hrefs) {
+      const target = new URL(href, base + page).pathname;
+      assert.equal((await fetch(base + target)).status, 200, `${page} 的链接 ${href} 不可访问`);
+    }
   }
 });

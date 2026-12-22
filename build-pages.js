@@ -1,5 +1,5 @@
 const { readFileSync, writeFileSync, copyFileSync, mkdirSync, rmSync } = require('node:fs');
-const { join } = require('node:path');
+const { dirname, join } = require('node:path');
 
 const source = join(__dirname, 'public');
 
@@ -25,7 +25,12 @@ function buildPages(output) {
 
   rmSync(output, { recursive: true, force: true });
   mkdirSync(output);
-  for (const asset of ['login.css', 'login.js', 'valley.svg']) {
+  for (const asset of [
+    'login.css', 'login.js', 'valley.svg',
+    'product/productList.html', 'myorder/orderList.html',
+    'addrss/addressDetail.html', 'pay/payway.html',
+  ]) {
+    mkdirSync(dirname(join(output, asset)), { recursive: true });
     copyFileSync(join(source, asset), join(output, asset));
   }
   writeFileSync(join(output, 'index.html'), html);
