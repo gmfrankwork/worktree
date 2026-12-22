@@ -1,0 +1,234 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>山野手记 · 支付方式</title>
+  <link rel="icon" href="data:,">
+  <style>
+    :root {
+      --bg: #fffefa;
+      --ink: #192f28;
+      --muted: #60716b;
+      --green: #195946;
+      --green-dark: #124735;
+      --mint: #96c9c1;
+      --soft: #eff4ed;
+      --line: #ced6d0;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font: 15px/1.5 system-ui, "PingFang SC", "Microsoft YaHei", sans-serif;
+    }
+    a { color: inherit; text-decoration: none; }
+    button { cursor: pointer; font: inherit; }
+    :focus-visible { outline: 3px solid var(--green); outline-offset: 3px; }
+    .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+    .skip { position: absolute; left: -9999px; top: 0; background: var(--green); color: #fff; padding: 10px 16px; z-index: 99; }
+    .skip:focus { left: 12px; top: 12px; border-radius: 8px; }
+
+    .topbar {
+      position: sticky; top: 0; z-index: 10;
+      display: flex; align-items: center; gap: 24px;
+      min-height: 72px; padding: 0 5%;
+      background: rgba(255, 254, 250, .94);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid #e6ebe7;
+    }
+    .brand { display: flex; align-items: center; gap: 10px; font-size: 19px; font-weight: 700; letter-spacing: 1.5px; color: #113730; }
+    .nav { display: flex; flex-wrap: wrap; gap: 6px; margin-left: auto; }
+    .nav a { padding: 10px 14px; border-radius: 9px; color: var(--muted); font-weight: 600; }
+    .nav a:hover { color: var(--green); }
+    .nav a[aria-current="page"] { background: var(--soft); color: var(--green); }
+    .user { display: flex; align-items: center; gap: 10px; padding-left: 18px; border-left: 1px solid #e6ebe7; color: var(--muted); font-size: 13px; }
+    .avatar { width: 36px; height: 36px; border-radius: 50%; background: var(--mint); color: #113730; display: grid; place-items: center; font-size: 16px; font-weight: 700; }
+    .logout { margin-left: 4px; color: var(--green); font-weight: 600; }
+    .logout:hover { text-decoration: underline; }
+
+    .hero {
+      position: relative; display: flex; align-items: flex-end;
+      min-height: 176px; padding: 28px 5%;
+      background: url('../valley.svg') center 42% / cover;
+      color: #fffbea; overflow: hidden;
+    }
+    .hero::after { content: ''; position: absolute; inset: 0; background: linear-gradient(90deg, rgba(17, 55, 48, .72), rgba(17, 55, 48, .08)); }
+    .hero > div { position: relative; z-index: 1; }
+    .hero h2 { margin: 0 0 6px; font-size: 24px; letter-spacing: 1px; }
+    .hero p { margin: 0; color: #d4ded5; font-size: 14px; }
+
+    .wrap { max-width: 1120px; margin: 0 auto; padding: 40px 24px 72px; }
+    .page-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 20px; margin-bottom: 26px; }
+    h1 { margin: 0 0 6px; font-size: 34px; letter-spacing: 1px; line-height: 1.3; }
+    h2.section-title { margin: 0 0 16px; font-size: 20px; }
+    .subtitle { margin: 0; color: var(--muted); }
+    .primary {
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      min-height: 48px; padding: 0 20px; border: 0; border-radius: 11px;
+      background: var(--green); color: #fff; font-weight: 600;
+    }
+    .primary:hover { background: var(--green-dark); }
+
+    .layout { display: grid; grid-template-columns: minmax(0, 1fr) 320px; gap: 24px; align-items: start; }
+    .card { background: #fff; border: 1px solid #e3e9e4; border-radius: 16px; padding: 22px 24px; }
+    .methods { display: grid; gap: 12px; }
+    .method {
+      display: flex; align-items: center; gap: 14px; width: 100%;
+      min-height: 76px; padding: 14px 16px; text-align: left;
+      border: 1px solid var(--line); border-radius: 12px; background: #fff; color: var(--ink);
+    }
+    .method:hover { border-color: var(--green); }
+    .method[aria-pressed="true"] { border-color: var(--green); background: var(--soft); box-shadow: inset 0 0 0 1px var(--green); }
+    .icon { width: 44px; height: 44px; border-radius: 10px; display: grid; place-items: center; background: var(--soft); color: var(--green); font-size: 19px; font-weight: 700; }
+    .method[aria-pressed="true"] .icon { background: var(--green); color: #fff; }
+    .method strong { display: block; font-size: 16px; }
+    .method small { display: block; margin-top: 2px; color: var(--muted); font-size: 13px; }
+    .check { margin-left: auto; width: 24px; height: 24px; border-radius: 50%; border: 2px solid var(--line); display: grid; place-items: center; color: transparent; font-size: 15px; font-weight: 700; }
+    .method[aria-pressed="true"] .check { background: var(--green); border-color: var(--green); color: #fff; }
+
+    .summary-row { display: flex; justify-content: space-between; gap: 12px; padding: 11px 0; border-bottom: 1px dashed #e3e9e4; }
+    .summary-row span:first-child { color: var(--muted); }
+    .summary-row.total { border-bottom: 0; margin-top: 6px; font-size: 20px; font-weight: 700; color: var(--green); }
+    .summary .primary { width: 100%; margin-top: 18px; }
+    .hint { margin: 10px 0 0; color: var(--muted); font-size: 13px; }
+
+    .toast {
+      position: fixed; left: 50%; bottom: 28px; z-index: 20;
+      transform: translate(-50%, 20px); opacity: 0; pointer-events: none;
+      padding: 12px 20px; border-radius: 10px; background: #113730; color: #fff;
+      transition: opacity .2s, transform .2s;
+    }
+    .toast.show { opacity: 1; transform: translate(-50%, 0); }
+
+    @media (max-width: 840px) {
+      .layout { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 640px) {
+      .topbar { flex-wrap: wrap; gap: 12px; padding: 14px 20px; }
+      .nav { order: 3; width: 100%; margin-left: 0; }
+      .user { margin-left: auto; padding-left: 12px; }
+      .user > span:not(.avatar) { display: none; }
+      .hero { min-height: 140px; padding: 22px 20px; }
+      .wrap { padding: 28px 18px 56px; }
+      .page-head { flex-direction: column; align-items: flex-start; }
+      h1 { font-size: 28px; }
+      .card { padding: 18px; }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip" href="#main">跳到主要内容</a>
+
+  <header class="topbar">
+    <a class="brand" href="../" aria-label="山野手记首页">
+      <svg aria-hidden="true" width="34" height="32" viewBox="0 0 44 40" fill="currentColor"><circle cx="31" cy="8" r="5"/><path d="M0 34 16 5 25 21 30 14 43 34H25L16 18 8 34ZM13 34l4-8 5 8Z"/></svg>
+      <span>山野手记</span>
+    </a>
+    <nav class="nav" aria-label="主导航">
+      <a href="../product/productList.html">产品列表</a>
+      <a href="../myorder/orderList.html">我的订单</a>
+      <a href="../addrss/addressDetail.html">地址详情</a>
+      <a href="./payway.html" aria-current="page">支付方式</a>
+    </nav>
+    <div class="user">
+      <span class="avatar" aria-hidden="true">山</span>
+      <span>demo@example.com</span>
+      <a class="logout" href="../">退出</a>
+    </div>
+  </header>
+
+  <div class="hero">
+    <div>
+      <h2>松溪营地 · 支付方式</h2>
+      <p>海拔 1,860 m ｜ 选好付款方式，装备就能准时出发。</p>
+    </div>
+  </div>
+
+  <main id="main" class="wrap">
+    <div class="page-head">
+      <div>
+        <h1>支付方式</h1>
+        <p class="subtitle">选择你习惯的付款方式，确认后即可完成演示订单。</p>
+      </div>
+      <a class="primary" href="../myorder/orderList.html">返回订单</a>
+    </div>
+
+    <div class="layout">
+      <section class="card" aria-labelledby="methods-title">
+        <h2 class="section-title" id="methods-title">选择支付方式</h2>
+        <div class="methods" id="methods">
+          <button class="method" type="button" data-pay="微信支付" aria-pressed="true">
+            <span class="icon" aria-hidden="true">微</span>
+            <span><strong>微信支付</strong><small>使用微信扫码，付款更方便</small></span>
+            <span class="check" aria-hidden="true">✓</span>
+          </button>
+          <button class="method" type="button" data-pay="支付宝" aria-pressed="false">
+            <span class="icon" aria-hidden="true">支</span>
+            <span><strong>支付宝</strong><small>跳转到支付宝完成付款</small></span>
+            <span class="check" aria-hidden="true">✓</span>
+          </button>
+          <button class="method" type="button" data-pay="银联卡" aria-pressed="false">
+            <span class="icon" aria-hidden="true">银</span>
+            <span><strong>银联卡</strong><small>支持储蓄卡与信用卡</small></span>
+            <span class="check" aria-hidden="true">✓</span>
+          </button>
+          <button class="method" type="button" data-pay="营地余额" aria-pressed="false">
+            <span class="icon" aria-hidden="true">余</span>
+            <span><strong>营地余额</strong><small>可用余额 ¥520.00，抵扣后无需补款</small></span>
+            <span class="check" aria-hidden="true">✓</span>
+          </button>
+        </div>
+      </section>
+
+      <aside class="card summary" aria-labelledby="summary-title">
+        <h2 class="section-title" id="summary-title">订单确认</h2>
+        <div class="summary-row"><span>订单编号</span><span>SY20261220-001</span></div>
+        <div class="summary-row"><span>商品</span><span>营地装备 3 件</span></div>
+        <div class="summary-row"><span>支付方式</span><span id="selected">微信支付</span></div>
+        <div class="summary-row total"><span>应付金额</span><span>¥268.00</span></div>
+        <button class="primary" type="button" id="confirm">确认支付</button>
+        <p class="hint">本页面仅作演示，不会产生真实扣款。</p>
+      </aside>
+    </div>
+  </main>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    const toast = document.getElementById('toast');
+    const methods = document.getElementById('methods');
+    const selected = document.getElementById('selected');
+    let toastTimer;
+    let current = '微信支付';
+
+    function showToast(message) {
+      toast.textContent = message;
+      toast.classList.add('show');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => toast.classList.remove('show'), 2200);
+    }
+
+    methods.addEventListener('click', event => {
+      const button = event.target.closest('[data-pay]');
+      if (!button) return;
+      current = button.dataset.pay;
+      for (const item of methods.querySelectorAll('[data-pay]')) {
+        item.setAttribute('aria-pressed', String(item === button));
+      }
+      selected.textContent = current;
+      showToast(`已选择 ${current}`);
+    });
+
+    document.getElementById('confirm').addEventListener('click', () => {
+      showToast(`已使用${current}完成支付（演示）`);
+    });
+
+    document.addEventListener('click', event => {
+      const target = event.target.closest('[data-toast]');
+      if (target) showToast(target.dataset.toast);
+    });
+  </script>
+</body>
+</html>

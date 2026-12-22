@@ -22,6 +22,8 @@ function buildPages(output) {
   replace('name="password" type="password" autocomplete="current-password"',
           'type="password" autocomplete="one-time-code" disabled');
   replace('type="submit"', 'type="submit" disabled');
+  // 在线版只发布登录页，移除指向本地列表页的入口，避免出现死链。
+  replace('<a class="cta" href="./product/productList.html">进入产品列表</a>', '');
 
   rmSync(output, { recursive: true, force: true });
   mkdirSync(output);

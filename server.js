@@ -7,6 +7,10 @@ const assets = new Map([
   ['/login.css', 'login.css', 'text/css'],
   ['/login.js', 'login.js', 'text/javascript'],
   ['/valley.svg', 'valley.svg', 'image/svg+xml'],
+  ['/product/productList.html', 'product/productList.html', 'text/html'],
+  ['/myorder/orderList.html', 'myorder/orderList.html', 'text/html'],
+  ['/addrss/addressDetail.html', 'addrss/addressDetail.html', 'text/html'],
+  ['/pay/payway.html', 'pay/payway.html', 'text/html'],
 ].map(([url, file, type]) => [url, { type, body: readFileSync(join(__dirname, 'public', file)) }]));
 
 function login(req, res) {
