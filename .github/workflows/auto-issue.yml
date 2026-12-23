@@ -1,0 +1,130 @@
+name: Auto Detect Issues
+
+on:
+  push:
+    branches:
+      - develop
+      - feature/10-auto-issue
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: write
+
+concurrency:
+  group: auto-detect-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  detect:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: Run project analysis
+        run: node scripts/analyze-project.js --output "$RUNNER_TEMP/analysis-report.json"
+
+      - name: Sync GitHub Issues
+        uses: actions/github-script@v7
+        with:
+          script: |
+            const fs = require('fs');
+            const reportPath = `${process.env.RUNNER_TEMP}/analysis-report.json`;
+            const report = JSON.parse(fs.readFileSync(reportPath, 'utf8'));
+            const { owner, repo } = context.repo;
+
+            const marker = id => `<!-- auto-issue:${id} -->`;
+
+            const allIssues = await github.paginate(
+              github.rest.issues.listForRepo,
+              {
+                owner,
+                repo,
+                state: 'all',
+                per_page: 100,
+              }
+            );
+
+            const findIssue = id => {
+              return allIssues.find(issue => {
+                return (
+                  !issue.pull_request &&
+                  typeof issue.body === 'string' &&
+                  issue.body.includes(marker(id))
+                );
+              });
+            };
+
+            for (const check of report.checks) {
+              const existing = findIssue(check.id);
+              const detail = String(check.detail || '检测未通过').slice(0, 5000);
+
+              if (!check.passed) {
+                const body = [
+                  marker(check.id),
+                  '',
+                  '## 自动检测发现问题',
+                  '',
+                  `- 检测编号：\`${check.id}\``,
+                  `- 检测分支：\`${context.ref.replace('refs/heads/', '')}\``,
+                  `- 提交：\`${context.sha.slice(0, 12)}\``,
+                  `- 问题文件：\`${check.file || '项目根目录'}\``,
+                  '',
+                  '### 检测结果',
+                  '',
+                  detail,
+                  '',
+                  '### 处理要求',
+                  '',
+                  '- 修复问题并重新运行检测。',
+                  '- 修复后，本 Issue 会由自动检测工作流关闭。',
+                ].join('\n');
+
+                if (!existing) {
+                  const issue = await github.rest.issues.create({
+                    owner,
+                    repo,
+                    title: `[自动检测][${check.id}] ${check.title}`,
+                    body,
+                  });
+
+                  allIssues.push(issue.data);
+                  core.info(`Created issue #${issue.data.number} for ${check.id}`);
+                } else {
+                  await github.rest.issues.update({
+                    owner,
+                    repo,
+                    issue_number: existing.number,
+                    title: `[自动检测][${check.id}] ${check.title}`,
+                    body,
+                    state: 'open',
+                  });
+
+                  core.info(`Updated issue #${existing.number} for ${check.id}`);
+                }
+              } else if (existing && existing.state === 'open') {
+                await github.rest.issues.createComment({
+                  owner,
+                  repo,
+                  issue_number: existing.number,
+                  body: `自动检测已通过（提交 \`${context.sha.slice(0, 12)}\`），关闭本 Issue。`,
+                });
+
+                await github.rest.issues.update({
+                  owner,
+                  repo,
+                  issue_number: existing.number,
+                  state: 'closed',
+                });
+
+                core.info(`Closed issue #${existing.number} for ${check.id}`);
+              }
+            }
