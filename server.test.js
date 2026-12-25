@@ -54,13 +54,35 @@ test('拒绝错误方法、非 JSON、非法结构和超大请求，随后仍可
 test('只公开页面和所需静态资源', async () => {
   for (const path of ['/', '/login.css', '/login.js', '/valley.svg',
     '/product/productList.html', '/myorder/orderList.html',
-    '/addrss/addressDetail.html', '/pay/payway.html']) {
+    '/addrss/addressDetail.html', '/pay/payway.html',
+    '/cart/cartList.html', '/coupon/couponList.html']) {
     const response = await fetch(base + path);
     assert.equal(response.status, 200);
     assert.ok((await response.text()).length);
   }
   for (const path of ['/.git', '/README.md', '/server.js', '/package.json', '/%2e%2e%2fserver.js']) {
     assert.equal((await fetch(base + path)).status, 404);
+  }
+});
+
+test('首页可进入购物车与优惠券中心，两个页面可互访并返回首页', async () => {
+  const home = await (await fetch(base + '/')).text();
+  const cart = '/cart/cartList.html';
+  const coupon = '/coupon/couponList.html';
+  for (const [page, title, other, otherTitle] of [
+    [cart, '购物车', coupon, '优惠券中心'],
+    [coupon, '优惠券中心', cart, '购物车'],
+  ]) {
+    assert.ok(home.includes(`href=".${page}">${title}</a>`));
+    const response = await fetch(base + page);
+    assert.equal(response.status, 200);
+    assert.match(response.headers.get('content-type'), /^text\/html/);
+    const html = await response.text();
+    assert.ok(html.includes(`<h1>${title}</h1>`));
+    assert.ok(html.includes(`href="..${other}">${otherTitle}</a>`));
+    assert.match(html, /href="\.\.\/">[^<]*返回首页<\/a>/);
+    assert.equal((await fetch(base + page, { method: 'HEAD' })).status, 200);
+    assert.equal((await fetch(base + page, { method: 'POST' })).status, 405);
   }
 });
 
