@@ -119,6 +119,8 @@ code { display: block; font: 14px/1.6 ui-monospace, monospace; color: #43574e; m
   .field { min-height: 49px; }
   input { padding-bottom: 1px; }
   .cta { margin: 24px 0 18px; }
+  .home-links { gap: 10px; }
+  .home-links a { padding: 14px 6px; }
   .demo { padding: 14px 16px; }
   code { font-size: 13px; }
 }

@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>山野手记 - 优惠券中心</title>
+  <style>
+    :root { --green: #195946; --paper: #fffefa; --line: #dce5df; }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--paper);
+      color: #192f28;
+      font: 16px/1.5 system-ui, "PingFang SC", "Microsoft YaHei", sans-serif;
+    }
+    header, main, footer { width: min(1080px, 92%); margin: auto; }
+    header { display: flex; align-items: center; flex-wrap: wrap; gap: 0 16px; min-height: 76px; }
+    nav { display: flex; gap: 20px; margin-left: auto; }
+    .brand { display: flex; align-items: center; gap: 10px; font-size: 19px; letter-spacing: 1.5px; }
+    a { color: var(--green); padding: 12px 0; text-decoration: none; font-size: 15px; }
+    a:hover { text-decoration: underline; }
+    :focus-visible { outline: 3px solid var(--green); outline-offset: 4px; }
+    .hero {
+      padding: clamp(36px, 6vw, 72px) 6%;
+      border-radius: 20px;
+      color: #fffefa;
+      background: linear-gradient(90deg, #113730dc, #11373015),
+                  #195946 url('../valley.svg') center 36% / cover;
+    }
+    h1 { margin: 0; font-size: clamp(30px, 4vw, 42px); letter-spacing: 2px; }
+    .hero p { margin: 6px 0 0; }
+    .coupons { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; margin: 32px 0 48px; }
+    article {
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      background: #fff;
+      box-shadow: 0 6px 20px #11373009;
+      overflow: hidden;
+    }
+    .offer { position: relative; padding: 24px; background: #eff4ed; }
+    article:nth-child(2) .offer { background: #fff1dc; }
+    article:nth-child(3) .offer { background: #e2f2ef; }
+    .offer svg {
+      position: absolute; right: 20px; top: 20px; width: 48px; height: 48px;
+      fill: none; stroke: var(--green); stroke-width: 1.6; stroke-linejoin: round; stroke-linecap: round;
+    }
+    h2 { margin: 0; font-size: 18px; }
+    .amount { display: block; margin: 14px 0 4px; color: var(--green); font-size: 48px; line-height: 1.2; }
+    .amount small { font-size: 24px; margin-right: 4px; }
+    .action { padding: 20px 24px; border-top: 2px dashed #c9d7cf; }
+    button {
+      width: 100%; min-height: 46px; border: 0; border-radius: 10px; cursor: pointer;
+      font: inherit; font-weight: 600; background: var(--green); color: white;
+    }
+    button:hover:not(:disabled) { background: #124735; }
+    button:disabled { background: #eff4ed; color: var(--green); cursor: default; }
+    footer { border-top: 1px solid var(--line); padding: 24px 0; text-align: center; font-size: 14px; color: #60716b; }
+    @media (max-width: 800px) {
+      header { min-height: 64px; padding: 10px 0; }
+      .coupons { grid-template-columns: 1fr; gap: 14px; margin: 20px 0 28px; }
+      .offer { padding: 16px 20px; }
+      .offer svg { width: 38px; height: 38px; }
+      .amount { font-size: 36px; margin: 6px 0 2px; }
+      .action { padding: 12px 20px; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <strong class="brand">
+      <svg aria-hidden="true" width="34" height="32" viewBox="0 0 44 40" fill="currentColor">
+        <circle cx="31" cy="8" r="5"/><path d="M0 34 16 5 25 21 30 14 43 34H25L16 18 8 34ZM13 34l4-8 5 8Z"/>
+      </svg>
+      山野手记
+    </strong>
+    <nav aria-label="商城导航">
+      <a href="../">← 返回首页</a>
+      <a href="../cart/cartList.html">购物车</a>
+    </nav>
+  </header>
+  <main>
+    <div class="hero">
+      <h1>优惠券中心</h1>
+      <p>出发前，先领一张山野好券。</p>
+    </div>
+    <section class="coupons" aria-label="可领取的优惠券">
+      <article aria-labelledby="newcomer">
+        <div class="offer">
+          <svg aria-hidden="true" viewBox="0 0 48 48">
+            <path d="M24 41V27C12 27 7 21 6 11c12 0 18 5 18 16Zm0-5c0-13 5-19 18-20-1 12-8 17-18 17M15 41h18"/>
+          </svg>
+          <h2 id="newcomer">新人优惠券</h2>
+          <strong class="amount"><small>¥</small>20</strong>
+          满100减20
+        </div>
+        <div class="action"><button type="button">领取</button></div>
+      </article>
+      <article aria-labelledby="camping">
+        <div class="offer">
+          <svg aria-hidden="true" viewBox="0 0 48 48">
+            <path d="M19 7 40 40H8L29 7M16 40l8-14 8 14M4 40h40M24 26v14"/>
+          </svg>
+          <h2 id="camping">露营优惠券</h2>
+          <strong class="amount"><small>¥</small>50</strong>
+          满200减50
+        </div>
+        <div class="action"><button type="button">领取</button></div>
+      </article>
+      <article aria-labelledby="equipment">
+        <div class="offer">
+          <svg aria-hidden="true" viewBox="0 0 48 48">
+            <circle cx="36" cy="11" r="5"/><path d="M3 39 19 10l11 19 5-8 10 18H3Zm11-20 5 4 5-4M30 29l-6 10"/>
+          </svg>
+          <h2 id="equipment">户外装备券</h2>
+          <strong class="amount"><small>¥</small>100</strong>
+          满500减100
+        </div>
+        <div class="action"><button type="button">领取</button></div>
+      </article>
+    </section>
+  </main>
+  <footer>由 Coupon Developer 开发。</footer>
+  <script>
+    for (const button of document.querySelectorAll('.coupons button')) {
+      button.addEventListener('click', () => {
+        button.textContent = '已领取';
+        button.disabled = true;
+      });
+    }
+  </script>
+</body>
+</html>
