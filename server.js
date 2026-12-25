@@ -11,6 +11,8 @@ const assets = new Map([
   ['/myorder/orderList.html', 'myorder/orderList.html', 'text/html'],
   ['/addrss/addressDetail.html', 'addrss/addressDetail.html', 'text/html'],
   ['/pay/payway.html', 'pay/payway.html', 'text/html'],
+  ['/cart/cartList.html', 'cart/cartList.html', 'text/html'],
+  ['/coupon/couponList.html', 'coupon/couponList.html', 'text/html'],
 ].map(([url, file, type]) => [url, { type, body: readFileSync(join(__dirname, 'public', file)) }]));
 
 function login(req, res) {

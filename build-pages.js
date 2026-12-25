@@ -29,6 +29,7 @@ function buildPages(output) {
     'login.css', 'login.js', 'valley.svg',
     'product/productList.html', 'myorder/orderList.html',
     'addrss/addressDetail.html', 'pay/payway.html',
+    'cart/cartList.html', 'coupon/couponList.html',
   ]) {
     mkdirSync(dirname(join(output, asset)), { recursive: true });
     copyFileSync(join(source, asset), join(output, asset));
